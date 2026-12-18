@@ -115,7 +115,7 @@ export default function EventLine({ id }) {
                     {/* Titre tronqué si trop long */}
                     <span className="text-gray-900 font-medium truncate">{event.title}</span>
                     {/* Date formatée en français (ex: "15 janv. 2025 à 14:00") */}
-                    <span className="text-gray-500 text-xs whitespace-nowrap">
+                    <span className="text-gray-500 text-xs min-w-0 truncate">
                         {format(new Date(`${event.date} ${event.time}`), "d MMM yyyy 'в' HH:mm", { locale: ru })}
                     </span>
                 </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { useEventsFiltered } from "@/hooks/useEvent";
 import { useCategories } from "@/hooks/useCategory";
 import EventCard from "@/components/EventCard";
@@ -31,6 +32,12 @@ export default function EventsPage() {
     } = useEventsFiltered();
 
     const { categories } = useCategories();
+
+    // Apply the category passed from the homepage cards (/events?category=<id>)
+    useEffect(() => {
+        const q = new URLSearchParams(window.location.search).get('category');
+        if (q && q !== 'all') setCategoryFilter(q);
+    }, [setCategoryFilter]);
 
     return (
         <div className="min-h-screen bg-gray-50">
